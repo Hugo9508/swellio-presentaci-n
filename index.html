@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swellio — Estado del Proyecto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-card: rgba(255,255,255,0.03);
+            --bg-card-hover: rgba(255,255,255,0.06);
+            --border: rgba(255,255,255,0.06);
+            --border-accent: rgba(139,92,246,0.3);
+            --text-primary: #f0f0f5;
+            --text-secondary: rgba(240,240,245,0.55);
+            --text-muted: rgba(240,240,245,0.35);
+            --accent: #8b5cf6;
+            --accent-glow: rgba(139,92,246,0.15);
+            --green: #34d399;
+            --green-bg: rgba(52,211,153,0.08);
+            --green-border: rgba(52,211,153,0.2);
+            --yellow: #fbbf24;
+            --yellow-bg: rgba(251,191,36,0.08);
+            --yellow-border: rgba(251,191,36,0.2);
+            --blue: #60a5fa;
+            --blue-bg: rgba(96,165,250,0.08);
+            --blue-border: rgba(96,165,250,0.2);
+            --red: #f87171;
+            --red-bg: rgba(248,113,113,0.06);
+            --red-border: rgba(248,113,113,0.15);
+            --cyan: #22d3ee;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ─── Background Ambient Effect ─── */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(139,92,246,0.08) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ─── Navigation ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10,10,15,0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-brand {
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--accent), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        /* ─── Sections ─── */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        section:first-of-type {
+            padding-top: 140px;
+        }
+
+        .section-divider {
+            width: 48px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            margin-bottom: 24px;
+            border-radius: 2px;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        /* ─── Hero ─── */
+        .hero {
+            padding-top: 180px;
+            padding-bottom: 80px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 100px;
+            border: 1px solid var(--border-accent);
+            background: var(--accent-glow);
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+            animation: fadeDown 0.8s ease;
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            animation: fadeUp 0.8s ease 0.1s both;
+        }
+
+        .hero-title .gradient-text {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--cyan) 50%, var(--accent) 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+            animation: fadeUp 0.8s ease 0.2s both;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            animation: fadeUp 0.8s ease 0.3s both;
+        }
+
+        .hero-meta-item {
+            text-align: center;
+        }
+
+        .hero-meta-item .value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .hero-meta-item .label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 4px;
+        }
+
+        /* ─── Cards ─── */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-accent);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .card-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 14px;
+            border-radius: 100px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .status-badge.active {
+            background: var(--green-bg);
+            color: var(--green);
+            border: 1px solid var(--green-border);
+        }
+
+        .status-badge.progress {
+            background: var(--yellow-bg);
+            color: var(--yellow);
+            border: 1px solid var(--yellow-border);
+        }
+
+        .status-badge.planned {
+            background: var(--blue-bg);
+            color: var(--blue);
+            border: 1px solid var(--blue-border);
+        }
+
+        .status-badge.frozen {
+            background: var(--red-bg);
+            color: var(--red);
+            border: 1px solid var(--red-border);
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .status-badge.active .dot { animation: pulse 2s ease-in-out infinite; }
+
+        /* ─── Project Grid ─── */
+        .project-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .project-category {
+            margin-top: 32px;
+            margin-bottom: 16px;
+        }
+
+        .project-category-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* ─── Decision List ─── */
+        .decision-list {
+            list-style: none;
+        }
+
+        .decision-list li {
+            position: relative;
+            padding: 20px 0 20px 28px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .decision-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 26px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent-glow);
+        }
+
+        .decision-list li strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* ─── Checklist ─── */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .check-icon {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 0.7rem;
+            margin-top: 2px;
+        }
+
+        .check-icon.done {
+            background: var(--green-bg);
+            color: var(--green);
+            border: 1px solid var(--green-border);
+        }
+
+        .check-icon.pending {
+            background: var(--yellow-bg);
+            color: var(--yellow);
+            border: 1px solid var(--yellow-border);
+        }
+
+        .check-text {
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .check-text strong {
+            color: var(--text-primary);
+        }
+
+        /* ─── Roles Section ─── */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .role-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .role-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-2px);
+        }
+
+        .role-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .role-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .role-subtitle {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 14px;
+        }
+
+        .role-list {
+            list-style: none;
+            text-align: left;
+        }
+
+        .role-list li {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            padding: 5px 0;
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .role-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        /* ─── Phases Section ─── */
+        .phase-timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .phase-timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent), var(--border));
+        }
+
+        .phase-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .phase-item::before {
+            content: '';
+            position: absolute;
+            left: -29px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            background: var(--bg-primary);
+        }
+
+        .phase-item.current::before {
+            background: var(--accent);
+            box-shadow: 0 0 16px rgba(139,92,246,0.4);
+        }
+
+        .phase-name {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .phase-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .phase-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .phase-tag {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 100px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .phase-tag.here {
+            background: var(--accent-glow);
+            color: var(--accent);
+            border: 1px solid var(--border-accent);
+        }
+
+        /* ─── Roadmap Accordions ─── */
+        .phase-header {
+            cursor: pointer;
+            position: relative;
+            padding-right: 32px;
+        }
+        
+        .phase-header::after {
+            content: '▼';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.7rem;
+            color: var(--accent);
+            background: var(--bg-card);
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .phase-item.open .phase-header::after {
+            transform: translateY(-50%) rotate(180deg);
+            background: var(--accent);
+            color: var(--bg-primary);
+            border-color: var(--accent);
+        }
+
+        .phase-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.4s ease, margin-top 0.4s ease;
+            opacity: 0;
+            margin-top: 0;
+        }
+
+        .phase-item.open .phase-details {
+            max-height: 1000px;
+            opacity: 1;
+            margin-top: 20px;
+        }
+
+        .phase-details-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-top: 1px dashed var(--border);
+            padding-top: 16px;
+        }
+
+        .phase-details-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .phase-details-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* ─── Footer ─── */
+        footer {
+            text-align: center;
+            padding: 60px 0;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-text {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .footer-text strong {
+            color: var(--text-secondary);
+        }
+
+        /* ─── Animations ─── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% center; }
+            50% { background-position: 200% center; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ─── Responsive ─── */
+        @media (max-width: 768px) {
+            nav { padding: 14px 20px; }
+            .container { padding: 0 20px; }
+            .hero-title { font-size: 2.2rem; }
+            .hero-meta { gap: 24px; flex-wrap: wrap; }
+            .roles-grid { grid-template-columns: 1fr; }
+            section:first-of-type { padding-top: 120px; }
+            .hero { padding-top: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <span class="nav-brand">SWELLIO</span>
+        <span class="nav-label">Presentación de Proyecto · Abril 2026</span>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-badge">◆ Documento Interno</div>
+            <h1 class="hero-title">
+                Agencia de <span class="gradient-text">IA & Sistemas</span><br>Swellio
+            </h1>
+            <p class="hero-desc">
+                Estado actual del proyecto, decisiones tomadas y hoja de ruta para los próximos pasos. 
+                <strong>Ecosistemas digitales que trabajan solos.</strong>
+            </p>
+            <div class="hero-meta">
+                <div class="hero-meta-item">
+                    <div class="value">10+</div>
+                    <div class="label">Proyectos</div>
+                </div>
+                <div class="hero-meta-item">
+                    <div class="value">Fase 0</div>
+                    <div class="label">Estado Actual</div>
+                </div>
+                <div class="hero-meta-item">
+                    <div class="value">4</div>
+                    <div class="label">Fases del Roadmap</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logo de la Agencia -->
+    <section style="padding: 60px 0; background-color: var(--black); border-bottom: 1px solid var(--gray-800);">
+        <div class="container" style="text-align: center; max-width: 800px;">
+            <div class="reveal">
+                <img src="./assets/swellio-wordmark-colored-HD.jpg" alt="Swellio Logo Color" style="max-width: 100%; height: auto; max-height: 180px; margin-bottom: 24px;">
+                <p style="color: var(--gray-400); font-size: 1.1rem; line-height: 1.6; font-weight: 300;">
+                    <strong style="color: var(--white);">Swellio</strong> nace de la combinación de <strong style="color: var(--accent);">"Swell"</strong> (marejada o impulso constante, la fuerza de la ola) y el sufijo tecnológico <strong style="color: var(--accent);">"io"</strong> (Input/Output). Simboliza la creación de ecosistemas digitales que, una vez en movimiento, impulsan las ventas de nuestros clientes con una fuerza constante y sin fricciones técnicas.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Qué tenemos listo -->
+    <section>
+        <div class="container">
+            <div class="reveal">
+                <div class="section-divider"></div>
+                <p class="section-label">Infraestructura</p>
+                <h2 class="section-title">Lo que ya está funcionando</h2>
+                <p class="section-subtitle">La base tecnológica está montada y operativa. Esto nos permite empezar a producir y entregar proyectos reales desde el día 1.</p>
+            </div>
+
+            <ul class="checklist reveal" style="margin-top: 32px;">
+                <li>
+                    <span class="check-icon done">✓</span>
+                    <span class="check-text"><strong>App Web de la Agencia (Swellio)</strong> — Landing page React maquetada, a la espera de dominio para el deploy.</span>
+                </li>
+                <li>
+                    <span class="check-icon done">✓</span>
+                    <span class="check-text"><strong>Manual de Marca</strong> — Logo, isotipo, paleta de colores, tipografía. 44 archivos de exportación en HD (PNG/JPG/PDF) listos para imprenta.</span>
+                </li>
+                <li>
+                    <span class="check-icon done">✓</span>
+                    <span class="check-text"><strong>Servidor VPS + Coolify</strong> — Infraestructura propia con Docker para deploy automático de cualquier proyecto sin depender de terceros.</span>
+                </li>
+                <li>
+                    <span class="check-icon done">✓</span>
+                    <span class="check-text"><strong>Motor de Automatización (n8n)</strong> — Plataforma de workflows instalada y operativa para automatizar procesos de clientes.</span>
+                </li>
+                <li>
+                    <span class="check-icon done">✓</span>
+                    <span class="check-text"><strong>WhatsApp Business + Evolution API</strong> — Canal de comunicación empresarial con API para bots e integraciones.</span>
+                </li>
+                <li>
+                    <span class="check-icon done">✓</span>
+                    <span class="check-text"><strong>Chatwoot (Live Chat)</strong> — Sistema de atención al cliente multicanal. Potencial tecnológico disponible.</span>
+                </li>
+                <li>
+                    <span class="check-icon done">✓</span>
+                    <span class="check-text"><strong>Supabase (Base de Datos)</strong> — Backend as a Service operativo para autenticación, storage y base de datos.</span>
+                </li>
+                <li>
+                    <span class="check-icon pending">!</span>
+                    <span class="check-text"><strong>Dominio de la agencia</strong> — Pendiente de registro y configuración.</span>
+                </li>
+                <li>
+                    <span class="check-icon done">✓</span>
+                    <span class="check-text"><strong>Esquema Legal Societario</strong> — Maqueta completa del acuerdo de fundadores listo para firmar. Establece reglas claras de operación y salida.</span>
+                </li>
+                <li>
+                    <span class="check-icon done">✓</span>
+                    <span class="check-text"><strong>Metodología de trabajo definida</strong> — Prototipado rápido en HTML vanilla → validación visual → migración a React. Evita refactorizaciones costosas.</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Proyectos de la Agencia -->
+    <section>
+        <div class="container">
+            <div class="reveal">
+                <div class="section-divider"></div>
+                <p class="section-label">Portafolio</p>
+                <h2 class="section-title">Proyectos de la Agencia</h2>
+                <p class="section-subtitle">Cada proyecto es un producto vendible o un caso de éxito que fortalece nuestra propuesta comercial.</p>
+            </div>
+
+            <!-- Turismo & Experiencias -->
+            <div class="project-category reveal">
+                <p class="project-category-label">🌍 Turismo & Experiencias</p>
+            </div>
+
+            <div class="project-grid reveal">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Senderos Brasil</span>
+                        <span class="status-badge progress"><span class="dot"></span>En Desarrollo</span>
+                    </div>
+                    <p class="card-desc">Plataforma de turismo receptivo con carrito universal (experiencias + eSIM + traslados). Frontend premium terminado, falta conexión a Supabase y pasarela de pagos (dLocal / MercadoPago). Será el <strong>gran caso de éxito técnico</strong> de la agencia.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Senderos del Tannat</span>
+                        <span class="status-badge active"><span class="dot"></span>En Producción</span>
+                    </div>
+                    <p class="card-desc">Landing de venta para experiencias de enoturismo en Uruguay. Extiende el ecosistema Senderos.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Motor de Reservas Hoteleras</span>
+                        <span class="status-badge active"><span class="dot"></span>En Producción</span>
+                    </div>
+                    <p class="card-desc">Sistemas de automatización de reservas ya funcionales y comprobados sirviendo de forma autónoma. Activo contundente de venta inmediata para el sector turístico.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Hotel White-Label</span>
+                        <span class="status-badge frozen"><span class="dot"></span>Pausado</span>
+                    </div>
+                    <p class="card-desc">SaaS multi-tenant B2B para alojamientos y hoteles. Complejidad alta. Se activa cuando los proyectos actuales generen ingresos estables.</p>
+                </div>
+            </div>
+
+            <!-- eSIM & Telco -->
+            <div class="project-category reveal">
+                <p class="project-category-label">📡 eSIM & Telecomunicaciones</p>
+            </div>
+
+            <div class="project-grid reveal">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Sistema eSIM</span>
+                        <span class="status-badge progress"><span class="dot"></span>Prioridad Alta</span>
+                    </div>
+                    <p class="card-desc">Venta automatizada de eSIM con proveedores API (Airalo, Claro). Foco en <strong>facturación inmediata automatizada</strong> con mínima intervención. MVP corto plazo.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Mercateli CRM</span>
+                        <span class="status-badge planned"><span class="dot"></span>Viabilidad</span>
+                    </div>
+                    <p class="card-desc">CRM para telecomunicaciones con automatización WhatsApp. En análisis de viabilidad de mercado.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Agentes IA para WhatsApp B2B</span>
+                        <span class="status-badge active"><span class="dot"></span>En Producción</span>
+                    </div>
+                    <p class="card-desc">Sistemas de atención autónoma mediante IA para empresas con alto volumen de consultas. Cualifican leads, responden dudas complejas y agendan reuniones las 24hs sin intervención humana.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Agentes IA FAQ para Sitios Web</span>
+                        <span class="status-badge active"><span class="dot"></span>En Producción</span>
+                    </div>
+                    <p class="card-desc">Asistentes interactivos integrados en landings o webs corporativas. Entrenados con datos específicos del negocio para resolver automáticamente dudas de preventa y redireccionar leads calientes directo al WhatsApp o links importantes.</p>
+                </div>
+            </div>
+
+            <!-- Salud & Educación -->
+            <div class="project-category reveal">
+                <p class="project-category-label">🏥 Salud & Educación</p>
+            </div>
+
+            <div class="project-grid reveal">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Historia Clínica Digital</span>
+                        <span class="status-badge frozen"><span class="dot"></span>Pausado</span>
+                    </div>
+                    <p class="card-desc">SaaS de gestión para clínicas (historia clínica, turnos, datos sensibles). Complejidad alta. Fase 3 del roadmap.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Cursos Psicointegra</span>
+                        <span class="status-badge planned"><span class="dot"></span>Planificado</span>
+                    </div>
+                    <p class="card-desc">Plataforma de cursos online con WordPress, sistema de pagos y desbloqueo por módulos.</p>
+                </div>
+            </div>
+
+            <!-- Webs Profesionales -->
+            <div class="project-category reveal">
+                <p class="project-category-label">👤 Clientes — Webs Profesionales (Portfolio)</p>
+            </div>
+
+            <div class="project-grid reveal">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Web Rosmari · Web Daniela · Web Santi</span>
+                        <span class="status-badge progress"><span class="dot"></span>Alta Prioridad</span>
+                    </div>
+                    <p class="card-desc">Webs profesionales para psicóloga, abogada y fotógrafo. Reclasificadas como piezas de portfolio gratuito de alta prioridad. Son la clave para mostrar capacidad de entrega real y poder cerrar clientes de mayor ticket.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Decisiones Estratégicas -->
+    <section>
+        <div class="container">
+            <div class="reveal">
+                <div class="section-divider"></div>
+                <p class="section-label">Estrategia</p>
+                <h2 class="section-title">Decisiones tomadas para los próximos pasos</h2>
+                <p class="section-subtitle">Estas son las definiciones clave que guían la ejecución del proyecto y protegen a ambos socios.</p>
+            </div>
+
+            <ul class="decision-list reveal" style="margin-top: 32px;">
+                <li>
+                    <strong>Senderos del Tannat ya está en producción.</strong> Es nuestra primera entrega real funcionando. Demuestra que tenemos capacidad de llevar un proyecto de punta a punta y entregarlo vivo. Esto nos da credibilidad inmediata con cualquier prospecto.
+                </li>
+                <li>
+                    <strong>Próximo foco técnico: Senderos Brasil + eSIM.</strong> Senderos Brasil será nuestro gran caso de éxito técnico (APIs, pasarelas, automatización con n8n, UI premium). El sistema eSIM nos dará facturación automatizada con mínima intervención. Ambos se ejecutan en secuencia, no en paralelo.
+                </li>
+                <li>
+                    <strong>Hotel White-Label e Historia Clínica Digital están pausados.</strong> Son sistemas masivos (multi-tenant, datos sensibles, alta complejidad). Se activan recién cuando los proyectos activos generen ingresos estables. No tiene sentido invertir meses de desarrollo sin caja.
+                </li>
+                <li>
+                    <strong>Serialización estricta: un proyecto a la vez.</strong> Como desarrollador único, la dispersión en múltiples frentes genera burnout y nada se termina. Cada fase se completa antes de iniciar la siguiente. Sin excepciones.
+                </li>
+                <li>
+                    <strong>La web de la agencia debe ser máquina de ventas.</strong> Integrar Agenda Moon (sistema propio del dev) al CTA principal para agendar Discovery Calls directamente. Nada de formularios genéricos de "nombre y mensaje". Embudo de cualificación real.
+                </li>
+                <li>
+                    <strong>Demo funcional en 48 horas, nunca presentaciones.</strong> Para cada prospecto nuevo, se arma algo usable y real, no slides ni promesas. Eso nos diferencia de cualquier otra agencia del mercado.
+                </li>
+                <li>
+                    <strong>Acuerdo claro de propiedad y roles.</strong> Estructuración legal pendiente.
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Metodología de Delivery -->
+    <section>
+        <div class="container">
+            <div class="reveal">
+                <div class="section-divider"></div>
+                <p class="section-label">Ventaja Competitiva</p>
+                <h2 class="section-title">Timeline de Delivery Ágil</h2>
+                <p class="section-subtitle">Nuestra velocidad rompe el mercado: desde el SÍ del prospecto hasta la web en producción con todo funcionando.</p>
+            </div>
+
+            <div class="phase-timeline reveal" style="margin-top: 40px;">
+
+                <div class="phase-item">
+                    <span class="phase-name">Día 0 — El "SÍ"</span>
+                    <h3 class="phase-title">Discovery, Onboarding y Setup</h3>
+                    <p class="phase-desc">El cliente confirma el proyecto. Recopilamos en el día contenido, ideas base y branding. Inicia nuestra ventana de trabajo técnico enfocado al 100%.</p>
+                </div>
+
+                <div class="phase-item">
+                    <span class="phase-name">Día 2 (48 hs) — Efecto WOW</span>
+                    <h3 class="phase-title">Maquetado Funcional en Vivo</h3>
+                    <p class="phase-desc"><strong>Se acabaron los PDFs estáticos de Figma.</strong> Presentamos la Landing Page o Web ya codeada y hosteada en una URL de prueba para el cliente. Siente la experiencia e interactúa de forma real.</p>
+                </div>
+
+                <div class="phase-item">
+                    <span class="phase-name">Día 3 a 4 — Refinamiento</span>
+                    <h3 class="phase-title">Feedback Cero Fricción</h3>
+                    <p class="phase-desc">El cliente anota correcciones y se ajustan al momento. Al estar modificando directamente sobre el producto y no en una plantilla de diseño gráfico, el visto bueno visual también aprueba la tecnología subyacente.</p>
+                </div>
+
+                <div class="phase-item">
+                    <span class="phase-name">Día 5 — Lanzamiento</span>
+                    <h3 class="phase-title">Deploy y Puesta en Marcha</h3>
+                    <p class="phase-desc">Aprobación final. Se compila (React/Vanilla) hacia el VPS de nuestra infraestructura, se conecta dominio, SSL y se integran los flujos de inteligencia (n8n/Agendas). Cliente pagando, producto entregado.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Roles -->
+    <section>
+        <div class="container">
+            <div class="reveal">
+                <div class="section-divider"></div>
+                <p class="section-label">Estructura</p>
+                <h2 class="section-title">División de roles</h2>
+            </div>
+
+            <div class="roles-grid reveal">
+                <div class="role-card">
+                    <div class="role-icon">🛠️</div>
+                    <h3 class="role-title">Socio Técnico</h3>
+                    <p class="role-subtitle">Motor de Producto</p>
+                    <ul class="role-list">
+                        <li>Desarrollo de apps y sistemas</li>
+                        <li>Infraestructura y deploy</li>
+                        <li>Agentes IA y automatización</li>
+                        <li>Mantenimiento y soporte técnico</li>
+                        <li>Evaluación de viabilidad técnica</li>
+                    </ul>
+                </div>
+                <div class="role-card">
+                    <div class="role-icon">📈</div>
+                    <h3 class="role-title">Socio Comercial</h3>
+                    <p class="role-subtitle">Motor de Ventas</p>
+                    <ul class="role-list">
+                        <li>Prospección y captación de clientes</li>
+                        <li>Reuniones y Discovery Calls</li>
+                        <li>Demos en vivo con prospectos</li>
+                        <li>Contratos y cierre de acuerdos</li>
+                        <li>Relaciones comerciales y referidos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section>
+        <div class="container">
+            <div class="reveal">
+                <div class="section-divider"></div>
+                <p class="section-label">Roadmap</p>
+                <h2 class="section-title">Hoja de ruta en 4 fases</h2>
+                <p class="section-subtitle">Progresión estricta. No se avanza de fase hasta completar la anterior.</p>
+            </div>
+
+            <div class="phase-timeline reveal" style="margin-top: 40px;">
+
+                <div class="phase-item current" onclick="this.classList.toggle('open')">
+                    <div class="phase-header">
+                        <span class="phase-name">Fase 0 — Ahora</span>
+                        <h3 class="phase-title">Fundación de la Agencia</h3>
+                        <p class="phase-desc">Cerrar identidad de marca, firmar acuerdo entre socios, lanzar presencia en LinkedIn, preparar material de ventas (deck, one-pager, script), integrar Agenda Moon (sistema propio) en la web.</p>
+                        <span class="phase-tag here">⬅ Estamos aquí</span>
+                    </div>
+                    <div class="phase-details">
+                        <ul class="phase-details-list">
+                            <li><strong>Identidad, Marca y Presencia Digital:</strong> Logo, manual de marca y lineamientos visuales cerrados, sumando la <strong>creación y automatización de redes sociales</strong>. <br><em>Argumento:</em> Necesitamos proyectar autoridad desde el día uno. Un ecosistema visual coherente, combinado con redes (LinkedIn/Instagram) que publican y gestionan leads solas gracias a IA, es la mejor carta de presentación para vender sistemas.</li>
+                            <li><strong>Bases Legales:</strong> Contrato fundacional, roles, vesting y protección de IP definidos. <br><em>Argumento:</em> Las agencias suelen fallar por fricciones internas. Dejar reglas claras, condiciones de salida y responsabilidades desde el principio protege el negocio y permite escalar sin riesgos societarios.</li>
+                            <li><strong>Infraestructura Autónoma:</strong> Dominio, Hosting Propio (VPS), y n8n (flujos IA) operativos. <br><em>Argumento:</em> Nos da independencia total y eficiencia técnica. Al no depender de herramientas de terceros, bajamos los costos fijos al mínimo y podemos hacer deploy de los proyectos de los clientes en minutos, maximizando nuestro margen real.</li>
+                            <li><strong>Activos de Venta:</strong> Deck comercial, One-pagers, script de ventas y prospección outbound. <br><em>Argumento:</em> El excelente nivel técnico no se vende solo. Estos activos estandarizan nuestro discurso comercial de alto ticket y nos permiten automatizar la búsqueda de clientes B2B de manera agresiva y medible.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="phase-item" onclick="this.classList.toggle('open')">
+                    <div class="phase-header">
+                        <span class="phase-name">Fase 1 — Semanas 1-4</span>
+                        <h3 class="phase-title">Dinero Rápido</h3>
+                        <p class="phase-desc">Lanzar MVP de eSIM (facturación automatizada). Terminar Senderos Brasil (backend + pagos). Activar Hosting Administrado para clientes.</p>
+                    </div>
+                    <div class="phase-details">
+                        <ul class="phase-details-list">
+                            <li><strong>Portfolio y Credibilidad:</strong> Entregas clave (Web Rosmari, Web Daniela, Web Santi) gratuitas pero de alta prioridad para tener casos de uso reales.</li>
+                            <li><strong>Ingreso Recurrente:</strong> Activación de planes de mantenimiento/hosting técnico para clientes de cartera.</li>
+                            <li><strong>Casos de Éxito:</strong> Publicar proyectos entregados para demostrar tracción en redes (Joyería Alianza, Reservas Hoteleras IA, Web Rosmari, Web Daniela, Web Santi, Agenda Moon, Hotel White-Label, Historia Clínica Digital).</li>
+                            <li><strong>Nuevos Proyectos:</strong> Uso del portafolio construido para cerrar webs de mayor ticket (Web Santi, etc.).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="phase-item" onclick="this.classList.toggle('open')">
+                    <div class="phase-header">
+                        <span class="phase-name">Fase 2 — Semanas 5-8</span>
+                        <h3 class="phase-title">Productos de la Agencia</h3>
+                        <p class="phase-desc">Vitrinas virtuales, e-commerce, sistemas de agendas inteligentes, pasarelas de pago, portafolios digitales, landing pages, sitios web, micro SaaS, e-learning.</p>
+                    </div>
+                    <div class="phase-details">
+                        <ul class="phase-details-list">
+                            <li><strong>Automatización Total (eSIM):</strong> Sistemas donde el lead compra y recibe todo sin intervención humana.</li>
+                            <li><strong>E-Learning (Ej. Psicointegra):</strong> Desarrollos de aulas virtuales con cobro internacional.</li>
+                            <li><strong>Agentes IA WhatsApp (Alto Volumen):</strong> Asistentes virtuales para WhatsApp empresarial que absorben cientos de consultas diarias, cualifican leads y cierran reuniones 24/7.</li>
+                            <li><strong>Agentes FAQ Web:</strong> Chatbots inteligentes para páginas web que resuelven objeciones en tiempo real y redirigen tráfico limpio directo a WhatsApp o carrito de compras.</li>
+                            <li><strong>Nurturing:</strong> Campañas por email enfocadas a agendar en el Calendario Moon.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="phase-item" onclick="this.classList.toggle('open')">
+                    <div class="phase-header">
+                        <span class="phase-name">Fase 3 — Mes 3 en adelante</span>
+                        <h3 class="phase-title">SaaS y Sistemas Complejos</h3>
+                        <p class="phase-desc">Con ingresos estables, se descongelan los sistemas masivos: Hotel White-Label, Historia Clínica Digital. Meta: MRR USD 2.000+/mes y 15+ clientes activos.</p>
+                    </div>
+                    <div class="phase-details">
+                        <ul class="phase-details-list">
+                            <li><strong>Hotel White-Label SaaS:</strong> Framework de gestión multi-hotel como producto de alto margen.</li>
+                            <li><strong>Historia Clínica Digital:</strong> Vertical de clínicas y salud validado y escalable.</li>
+                            <li><strong>Onboarding 100% Automático:</strong> El cliente paga y se le despliega su SaaS sin nosotros tocar código.</li>
+                            <li><strong>Agua de Nuevos Leads:</strong> Inversión de publicidad en Ads y SEO con presupuesto sostenible de la agencia.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Qué falta -->
+    <section>
+        <div class="container">
+            <div class="reveal">
+                <div class="section-divider"></div>
+                <p class="section-label">Pendientes Críticos</p>
+                <h2 class="section-title">Lo que falta para arrancar</h2>
+            </div>
+
+            <ul class="checklist reveal" style="margin-top: 32px;">
+                <li>
+                    <span class="check-icon pending">!</span>
+                    <span class="check-text"><strong>Registrar dominio de la agencia</strong> — Definir y comprar el dominio oficial para la presencia web.</span>
+                </li>
+                <li>
+                    <span class="check-icon pending">!</span>
+                    <span class="check-text"><strong>Estructuración legal</strong> — Formalizar el acuerdo societario, roles y condiciones entre los socios.</span>
+                </li>
+                <li>
+                    <span class="check-icon pending">!</span>
+                    <span class="check-text"><strong>Integrar Agenda Moon en la web</strong> — Sistema de agendamiento propio, conectado al botón principal para agendar Discovery Calls.</span>
+                </li>
+                <li>
+                    <span class="check-icon pending">!</span>
+                    <span class="check-text"><strong>Armar material de ventas</strong> — Deck de presentación, one-pager por servicio y script de ventas para el socio comercial.</span>
+                </li>
+                <li>
+                    <span class="check-icon pending">!</span>
+                    <span class="check-text"><strong>Iniciar prospección de clientes</strong> — Armar lista de prospectos B2B y comenzar contacto directo vía WhatsApp, Email y LinkedIn.</span>
+                </li>
+                <li>
+                    <span class="check-icon pending">!</span>
+                    <span class="check-text"><strong>Completar Senderos Brasil</strong> — Conectar el frontend con la base de datos y habilitar el flujo de pagos para dejarlo operativo.</span>
+                </li>
+                <li>
+                    <span class="check-icon pending">!</span>
+                    <span class="check-text"><strong>Lanzar sistema eSIM</strong> — Conectar proveedores API y pasarela de pagos para venta automatizada de eSIM.</span>
+                </li>
+                <li>
+                    <span class="check-icon pending">!</span>
+                    <span class="check-text"><strong>Creación y automatización de contenido</strong> — Producción de redes sociales en Instagram y LinkedIn con flujos automatizados.</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">
+                <strong>SWELLIO</strong> · Agencia de IA & Desenvolvimento de Sistemas<br>
+                Documento interno · Abril 2026 · Uruguay
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scroll Reveal Script -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>
